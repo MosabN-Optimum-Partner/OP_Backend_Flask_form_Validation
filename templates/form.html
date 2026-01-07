@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      {% with messages = get_flashed_messages() %} {% if messages %} {% for
+      message in messages %}
+      <div class="alert alert-success">{{ message }}</div>
+      {% endfor %} {% endif %} {% endwith %} {% if errors %}
+      <div class="alert alert-danger">
+        <ul>
+          {% for error in errors %}
+          <li>{{ error }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <form method="post" class="form-style">
+        <h2>Create Account</h2>
+        <input
+          type="text"
+          name="Name"
+          placeholder="Full Name"
+          value="{{ values.Name if values else '' }}"
+          required
+        />
+        <input
+          type="email"
+          name="Email"
+          placeholder="Email Address"
+          value="{{ values.Email if values else '' }}"
+          required
+        />
+
+        <input
+          type="password"
+          name="Password"
+          placeholder="Password"
+          required
+        />
+        <input
+          type="password"
+          name="ConfirmPassword"
+          placeholder="Confirm Password"
+          required
+        />
+
+        <textarea
+          name="Bio"
+          placeholder="Tell us about yourself (min. 20 chars)"
+        >
+{{ values.Bio if values else '' }}</textarea
+        >
+
+        <div class="checkbox-group">
+          <input type="checkbox" name="Agree" id="Agree" {{ 'checked' if values
+          and values.Agree else '' }} />
+          <label for="Agree">I agree to the Terms and Conditions</label>
+        </div>
+
+        <button type="submit">Register</button>
+      </form>
+    </div>
+  </body>
+</html>
